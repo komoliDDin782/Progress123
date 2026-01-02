@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Progress Tracker</title>
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="global.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="logo">Progress Tracker</div>
+    <nav>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="leaderboard.html" id="nav-leaderboard">Leaderboard</a></li>
+        <li><a href="profile.html" id="nav-profile">Profile</a></li>
+        <li><button id="logout-btn">Logout</button></li>
+      </ul>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </nav>
+  </header>
+  
+
+  <main>
+    <section class="profile-section">
+      <img id="profile-pic" src="assets/default-avatar.png" alt="Profile Picture">
+      <form id="profile-form">
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+
+        <label>Upload Profile Picture:</label>
+        <input type="file" id="profile-file" accept="image/*">
+
+        <button type="submit">Save Profile</button>
+      </form>
+      <p id="status-msg"></p>
+    </section>
+  </main>
+
+  <script type="module" src="profile.js"></script>
+  <script type="module">
+    import { auth } from "./js/firebase.js";
+    import { signOut } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+
+    // Logout button
+    const logoutBtn = document.getElementById("logout-btn");
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+    hamburger.addEventListener("click", () => {
+      navList.classList.toggle("show");
+    });
+
+    // Active page highlight
+    const page = window.location.pathname.split("/").pop();
+    if (page === "dashboard.html") document.getElementById("nav-dashboard").classList.add("active");
+    if (page === "leaderboard.html") document.getElementById("nav-leaderboard").classList.add("active");
+    if (page === "profile.html") document.getElementById("nav-profile").classList.add("active");
+  </script>
+</body>
+</html>

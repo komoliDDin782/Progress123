@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress Tracker - Dashboard</title>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="global.css">
+
+  <!-- Dashboard + Heatmap CSS -->
+  <style>
+    /* --- Dashboard CSS --- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f7f7;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .progress-section, .heatmap-section {
+      margin-bottom: 40px;
+    }
+
+    /* Progress buttons */
+    .level-btn {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+    }
+    .level-btn[data-level="1"] { background: #ebedf0; color: #000; }
+    .level-btn[data-level="2"] { background: #9be9a8; }
+    .level-btn[data-level="3"] { background: #40c463; }
+    .level-btn[data-level="4"] { background: #30a14e; }
+    .level-btn[data-level="5"] { background: #216e39; }
+
+    #status-msg {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    /* Heatmap cells */
+    #heatmap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .heatmap-cell {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+    }
+
+    @media screen and (max-width: 500px) {
+      .level-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      .heatmap-cell {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Responsive Header -->
+  <header class="main-header">
+    <div class="logo">Progress Tracker</div>
+    <nav>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="dashboard.html" id="nav-dashboard">Dashboard</a></li>
+        <li><a href="leaderboard.html" id="nav-leaderboard">Leaderboard</a></li>
+        <li><a href="profile.html" id="nav-profile">Profile</a></li>
+        <li><button id="logout-btn">Logout</button></li>
+      </ul>
+      <button class="hamburger" id="hamburger">&#9776;</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Today's Progress -->
+    <section class="progress-section">
+      <h2>Today's Progress</h2>
+      <div id="today-progress">
+        <button class="level-btn" data-level="1">Very Low</button>
+        <button class="level-btn" data-level="2">Low</button>
+        <button class="level-btn" data-level="3">Medium</button>
+        <button class="level-btn" data-level="4">High</button>
+        <button class="level-btn" data-level="5">Excellent</button>
+      </div>
+      <p id="status-msg"></p>
+    </section>
+  
+
+    <!-- Heatmap Section -->
+    <section class="heatmap-section">
+      <h2>Your Progress Heatmap</h2>
+      <div id="heatmap"></div>
+    </section>
+  </main>
+  <!-- Scripts -->
+  <script type="module">
+    import { auth } from "firebase.js";
+    import { signOut } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+
+    // Logout button
+    const logoutBtn = document.getElementById("logout-btn");
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+
+    // Hamburger menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+    hamburger.addEventListener("click", () => {
+      navList.classList.toggle("show");
+    });
+
+    // Active page highlight
+    const page = window.location.pathname.split("/").pop();
+    if (page === "dashboard.html") document.getElementById("nav-dashboard").classList.add("active");
+    if (page === "leaderboard.html") document.getElementById("nav-leaderboard").classList.add("active");
+    if (page === "profile.html") document.getElementById("nav-profile").classList.add("active");
+  </script>
+
+
+  <script type="module" src="progress.js"></script>
+</body>
+</html>
